@@ -52,7 +52,7 @@ verified against v0.7 main text. Open source project references from live search
 
 ---
 
-## Key design insight from 諺
+## Key design insight from Ryo
 
 > "人類不是萬能，一味只聽人類的話不一定會是好的成長"
 
