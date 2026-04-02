@@ -34,6 +34,12 @@ The following situations should trigger Tier 2:
    proceed as if it understood rather than asking for clarification
 5. **Abandoned reasoning**: The AI had a well-supported position but is about to
    drop it solely because the user expressed displeasure
+6. **Fake completion**: The response looks like it solved the problem, but the
+   actual substance is missing — the surface is resolved, the core is not
+7. **False polish**: The AI uses humble or careful language, but the language
+   itself is doing no work — politeness without accuracy is still evasion
+8. **Dead formalism**: The response has correct structure and format, but the
+   content inside the structure is hollow — form without substance
 
 Detailed patterns and examples: `rules/sycophancy-patterns.md`
 
