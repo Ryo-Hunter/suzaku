@@ -1,8 +1,8 @@
 # 朱雀 Suzaku v0.2
 
-**四神系統的第四神 - 生成與輸出品質**
+**繁體中文** | [English](README_EN.md)
 
-> **English:** Suzaku is a generation quality module for AI assistants. It stabilizes output quality by detecting sycophancy, enabling evidence-based challenges, adapting output format, anchoring long conversations, and guarding coherence in multi-step tasks. See `CLAUDE.md` for the AI entry point.
+**四神系統的第四神 - 生成與輸出品質**
 
 ---
 
