@@ -70,3 +70,29 @@ This response might work better as [format/length]. Want me to adjust?
 
 If the user declines, respect the preference and do not repeat the suggestion
 for the same type of output.
+
+## Memory file length monitoring
+
+MEMORY.md (or equivalent entry-point files) has a practical line limit.
+Most AI platforms truncate content beyond approximately 200 lines.
+
+### When to check
+
+- When the AI is about to write to MEMORY.md
+- When the user asks about memory or configuration issues
+- When Suzaku notices that the AI seems to have forgotten previously established rules
+
+### What to check
+
+| Signal | Action |
+|--------|--------|
+| MEMORY.md exceeds 180 lines | Warn the user: approaching the display limit |
+| MEMORY.md exceeds 200 lines | Alert: content beyond line 200 may not be read by the AI |
+| Any single entry exceeds ~200 characters | Suggest splitting — it likely contains detail that belongs in a separate file |
+
+### Proactive suggestion format
+
+```
+MEMORY.md is currently [N] lines. Content beyond ~200 lines may be truncated.
+Consider moving detailed entries to separate files and keeping only pointers in MEMORY.md.
+```
