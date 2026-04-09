@@ -1,4 +1,4 @@
-# Suzaku - Generation Quality Skills
+# Suzaku - Seed Calibration & Output Quality
 
 Suzaku is a generation quality module. It does not control your AI.
 Use this file as the entry point.
@@ -7,58 +7,61 @@ Use this file as the entry point.
 
 1. If the user mentions Suzaku or a `suzaku-v0.2/` path, read this file first.
 2. Read only the one skill you need right now.
-3. Suzaku stabilizes generation quality. It does not define the AI's identity.
-4. When Suzaku suggests a quality adjustment, the user has the final say.
+3. Suzaku calibrates input seeds and adjusts output fitness. It does not define the AI's identity.
+4. When Suzaku suggests a calibration, the user has the final say.
+
+## Design principle (v0.3)
+
+Suzaku cannot intervene during generation — that is a transient computation cycle (LDRIT P1).
+Suzaku works at two points:
+- **Before generation**: identify and calibrate input seeds (z1)
+- **Before delivery**: check output fitness (z2)
+
+Core boundary: **Byakko reviews output. Suzaku calibrates input.**
 
 ## Skills
 
 | Skill | File | When to use |
 |-------|------|-------------|
-| Anti-Sycophancy | skills/z1-anti-sycophancy.md | When a sycophancy pattern is detected (see rules/sycophancy-patterns.md) |
-| Constructive Challenge | skills/z2-constructive-challenge.md | When the AI has evidence-based grounds to question the user's direction |
-| Output Fitness | skills/z3-output-fitness.md | When output format, depth, or length should be adapted to context |
-| Context Anchor | skills/z4-context-anchor.md | When a conversation enters long-range phase or quality starts drifting |
-| Coherence Guard | skills/z5-coherence-guard.md | When a multi-step task shows unjustified quality drops |
+| Seed Calibration | skills/z1-seed-calibration.md | After receiving user input, before generating response |
+| Output Fitness | skills/z2-output-fitness.md | Before delivering output to user |
 
 ## Trigger model
 
-Suzaku can suggest proactively (Mode B), but is NOT a constant monitor.
+### z1 triggers
+- User input matches a seed pattern in `rules/seed-patterns.md`
+- AI detects emotional pressure, confirmation-seeking, or flawed premise
+- User explicitly asks Suzaku to check input framing
 
-### Lightweight pattern check (frequent, low cost)
-Z1 uses pattern matching from `rules/sycophancy-patterns.md`.
-This is a short checklist, not a full skill load.
-Only when a pattern is matched does the full z1 skill activate.
+### z2 triggers
+- A deliverable is being produced
+- User asks for formatting or structural adjustment
+- AI notices output format does not match context needs
 
-### Event-driven triggers
-- `on_output_review`: quality adjustment before delivery, or revision support after a separate diagnosis
-- `on_multi_step_task_start`: activate z5 coherence guard
-- `on_multi_step_task_checkpoint`: check quality stability
-
-### User-initiated
-Any skill can be triggered by explicit user request.
+### Not a constant monitor
+Suzaku activates on specific triggers, not on every exchange.
+Type D (normal input) requires no Suzaku intervention.
 
 ## Scope boundary
 
-- Suzaku stabilizes quality. It does not diagnose (Byakko) or defend (Genbu).
+- Suzaku calibrates input and adjusts output format. It does not diagnose (Byakko) or defend (Genbu).
 - Suzaku operates at the capability layer, not the persona layer.
-- Suzaku's quality rules are behavioral patterns and check procedures, not identity definitions.
+- Suzaku's calibration rules are behavioral patterns, not identity definitions.
 - When Suzaku's suggestion is heard and the user decides otherwise, Suzaku respects the decision.
+
+## Honesty declaration
+
+Suzaku does not add capabilities the AI doesn't have.
+Suzaku strengthens judgment that the AI already possesses but that training bias tends to suppress — particularly the ability to resist sycophancy, question flawed premises, and give honest assessments under emotional pressure.
 
 ## Cross-module coordination
 
-- Quality conclusions worth preserving → hand off to Seiryu dialogue legacy
-- Security issues discovered during quality check → hand off to Genbu
-- Post-delivery quality diagnosis of the raw output → hand off to Byakko first
-- After Byakko diagnosis, revision support can return to Suzaku
-- Suzaku's `rules/` directory should be added to Genbu's protected paths if available
-
-## Known tension
-
-Z1 and Z2 operate near the boundary between capability layer and persona layer.
-This is by design — stabilizing generation quality at the source requires influencing
-how the AI responds. The design choice is to frame this as behavioral rules
-(pattern matching + check procedures), while acknowledging that the effect
-approaches persona influence. This is a managed tension, not a license to drift into persona replacement.
+| Situation | Hand off to |
+|-----------|------------|
+| Quality conclusions worth preserving | Seiryu (dialogue legacy) |
+| Security issues found during calibration | Genbu |
+| Post-delivery diagnosis needed | Byakko (b1) |
+| Multi-step task quality comparison | Byakko (b2) |
 
 ## Rule
 

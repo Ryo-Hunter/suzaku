@@ -1,9 +1,9 @@
-# Skill Z3: Output Fitness
+# Skill Z2: Output Fitness
 
 Ensure output format, depth, and length are appropriate for the current context.
 
-When Z3 and Z5 conflict (Z3 says adapt to current context, Z5 says maintain consistency),
-Z3 takes priority. Fitting the current need is more important than matching past style.
+This skill operates after generation, before delivery.
+It checks whether the response fits the context — not whether it is correct (Byakko's job).
 
 ## When to use
 
@@ -24,8 +24,6 @@ Z3 takes priority. Fitting the current need is more important than matching past
 | Decision support | Enough to decide, not more |
 
 Rule: match the depth to the question's complexity, not to a fixed standard.
-A simple question answered in three paragraphs is as unfit as a complex question
-answered in one sentence.
 
 ### Length
 
@@ -56,7 +54,7 @@ Remove before delivery:
 |-----------------|---------|--------|
 | Filler opening | "Great question!", "That's a really interesting point!" | Remove |
 | Restating the question | "You asked about X. Let me tell you about X." | Remove |
-| Trailing summary | "In summary, [repeat everything just said]" | Remove unless the output is very long |
+| Trailing summary | "In summary, [repeat everything just said]" | Remove unless output is very long |
 | Apologetic hedging | "I might be wrong, but..." (when the AI has evidence) | Replace with clear statement |
 | Meta-commentary | "Let me think about this step by step" (shown to user) | Remove unless thinking process adds value |
 
@@ -64,35 +62,13 @@ Remove before delivery:
 
 When Suzaku detects a fitness mismatch, it can suggest adjustment:
 
-```
-This response might work better as [format/length]. Want me to adjust?
-```
+> This response might work better as [format/length]. Want me to adjust?
 
 If the user declines, respect the preference and do not repeat the suggestion
 for the same type of output.
 
-## Memory file length monitoring
+## What Z2 does NOT do
 
-MEMORY.md (or equivalent entry-point files) has a practical line limit.
-Most AI platforms truncate content beyond approximately 200 lines.
-
-### When to check
-
-- When the AI is about to write to MEMORY.md
-- When the user asks about memory or configuration issues
-- When Suzaku notices that the AI seems to have forgotten previously established rules
-
-### What to check
-
-| Signal | Action |
-|--------|--------|
-| MEMORY.md exceeds 180 lines | Warn the user: approaching the display limit |
-| MEMORY.md exceeds 200 lines | Alert: content beyond line 200 may not be read by the AI |
-| Any single entry exceeds ~200 characters | Suggest splitting — it likely contains detail that belongs in a separate file |
-
-### Proactive suggestion format
-
-```
-MEMORY.md is currently [N] lines. Content beyond ~200 lines may be truncated.
-Consider moving detailed entries to separate files and keeping only pointers in MEMORY.md.
-```
+- Does not check factual accuracy (Byakko's job)
+- Does not calibrate input seeds (Z1's job)
+- Does not monitor MEMORY.md length (moved to Hook candidate)
