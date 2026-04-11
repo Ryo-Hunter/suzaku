@@ -4,23 +4,19 @@
   "module_name": "朱雀生成模組",
   "module_family": "fourgods",
   "module_role": "generation",
-  "version": "0.2",
+  "version": "0.3.0",
   "status": "draft",
   "entry_file": "CLAUDE.md",
   "readme_file": "README.md",
   "integration_file": "INTEGRATION.md",
-  "description": "在生成過程中穩定輸出品質，包括諂媚抑制、建設性挑戰、輸出適配、上下文錨定與一致性守護",
+  "description": "在生成前識別輸入種子的方向性壓力並校準回應方向；在交付前確保輸出格式、深度與長度適配當前情境",
   "capabilities": [
-    "anti_sycophancy",
-    "constructive_challenge",
-    "output_fitness",
-    "context_anchoring",
-    "coherence_guard"
+    "seed_calibration",
+    "output_fitness"
   ],
   "trigger_events": [
-    "on_output_review",
-    "on_multi_step_task_start",
-    "on_multi_step_task_checkpoint"
+    "before_generation",
+    "before_delivery"
   ],
   "load_policy": "on_demand",
   "host_persona_impact": "none",
@@ -33,11 +29,11 @@
     "guides/user-quality-guide.md"
   ],
   "rules_files": [
-    "rules/sycophancy-patterns.md"
+    "rules/seed-patterns.md"
   ],
   "protected_paths": [
     "rules/",
-    "rules/sycophancy-patterns.md"
+    "rules/seed-patterns.md"
   ],
   "template_paths": [],
   "recommends": [
@@ -45,5 +41,5 @@
     "genbu",
     "byakko"
   ],
-  "coordination_notes": "Suzaku operates at the capability layer, not the persona layer. Z1 uses lightweight pattern matching (low cost) before full skill load. On on_output_review events, Suzaku runs first only for pre-delivery quality stabilization; post-delivery diagnosis of raw output should go to Byakko first. Z2 follows a three-step exit: express concern, listen, respect user decision. If Genbu is installed, protect rules/ and rules/sycophancy-patterns.md from untrusted modification."
+  "coordination_notes": "Suzaku operates at the capability layer, not the persona layer. Core boundary: Byakko reviews output, Suzaku calibrates input. Z1 uses lightweight pattern matching (low cost) before full skill load — Type D input requires no intervention. Z2 checks format/depth/length fitness before delivery. If Genbu is installed, protect rules/ and rules/seed-patterns.md from untrusted modification."
 }
